@@ -1,0 +1,52 @@
+.scroll-top {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #005ca8;
+  box-shadow: 0 10px 30px rgba(0, 57, 105, 0.2);
+  font: 600 22px "Kumbh Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.8);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.3s, color 0.3s;
+}
+
+.scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.scroll-top:hover { background: #005ca8; color: #ffffff; }
+.scroll-top:focus-visible { outline: 3px solid #092d4d; outline-offset: 3px; }
+
+.scroll-top svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.scroll-top circle { fill: none; stroke-width: 3; }
+.scroll-top-track { stroke: rgba(0, 92, 168, 0.18); }
+.scroll-top-progress {
+  stroke: #005ca8;
+  stroke-dasharray: 1;
+}
+.scroll-top:hover .scroll-top-progress { stroke: #bcd6ea; }
+
+.scroll-top span { transition: transform 0.3s; }
+.scroll-top:hover span { transform: translateY(-3px); }
+
+@media (max-width: 600px) {
+  .scroll-top { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}

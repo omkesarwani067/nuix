@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;700&display=swap");
+
+/* ========== Section ========== */
+.solutions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: 20px;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #0a0a0a;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 98px 98px;
+  font-family: "Kumbh Sans", system-ui, sans-serif;
+}
+
+/* ========== Row ========== */
+.solutions-row {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000000 8%, #000000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000000 8%, #000000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-row {
+    overflow-x: auto;
+  }
+}
+
+/* ========== Track ========== */
+.solutions-track {
+  display: flex;
+  width: max-content;
+  transform: translateX(-50%);
+  animation-name: solutions-move;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: 2.5s;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-track {
+    animation-name: none;
+    transform: translateX(0);
+  }
+}
+
+/* ========== Track: visible state ========== */
+.solutions-visible .solutions-track {
+  animation-play-state: running;
+}
+
+/* ========== Track: pause on hover ========== */
+.solutions-row:hover .solutions-track {
+  animation-play-state: paused;
+}
+
+/* ========== Services speed ========== */
+.solutions-track-services {
+  animation-duration: 70s;
+}
+
+/* ========== Technologies speed ========== */
+.solutions-track-technologies {
+  animation-duration: 55s;
+}
+
+/* ========== Movement: left to right ========== */
+@keyframes solutions-move {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ========== Group ========== */
+.solutions-group {
+  display: flex;
+}
+
+/* ========== Pill ========== */
+.solutions-pill {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: 16px;
+  margin-right: 12px;
+  padding-top: 8px;
+  padding-right: 24px;
+  padding-bottom: 8px;
+  padding-left: 8px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: rgba(255, 255, 255, 0.12);
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: rgba(255, 255, 255, 0.12);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: rgba(255, 255, 255, 0.12);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  border-bottom-left-radius: 18px;
+  background-color: #161616;
+  opacity: 0;
+  transform: translateY(28px);
+  transition-property: border-color;
+  transition-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-pill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Pill: enter one by one ========== */
+.solutions-visible .solutions-pill {
+  animation-name: solutions-enter;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-visible .solutions-pill {
+    animation-name: none;
+  }
+}
+
+/* ========== Entrance movement ========== */
+@keyframes solutions-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Icon box ========== */
+.solutions-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: rgba(200, 255, 120, 0.18);
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: rgba(200, 255, 120, 0.18);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: rgba(200, 255, 120, 0.18);
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: rgba(200, 255, 120, 0.18);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  background-color: #25271f;
+  box-shadow: inset 0 0 14px rgba(200, 255, 120, 0.12);
+}
+
+/* ========== Hexagon ========== */
+.solutions-hexagon {
+  width: 16px;
+  height: 18px;
+  background-color: #c8ff78;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* ========== Label ========== */
+.solutions-label {
+  color: #ffffff;
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 500;
+  white-space: nowrap;
+}

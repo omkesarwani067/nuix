@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;700;900&display=swap");
+
+.technology-section {
+  position: relative;
+  height: max(320vh, 2200px);
+  overflow: clip;
+  background: #ffffff;
+  color: #111111;
+  font-family: "Kumbh Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  isolation: isolate;
+}
+
+.technology-intro { position: absolute; z-index: 3; top: 70px; left: 5.5%; right: 5.5%; }
+.technology-kicker { margin: 0 0 18px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
+.technology-intro h2 {
+  margin: 0;
+  font-size: clamp(34px, 5.6vw, 96px);
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.technology-intro h2 span { color: #005ca8; }
+.technology-intro-copy { margin: 18px 0 0; color: #6f6a66; font-size: clamp(13px, 1.2vw, 17px); line-height: 1.65; }
+
+.technology-route { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.technology-route-base,
+.technology-route-progress { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 8; }
+.technology-route-base { stroke: rgba(0, 92, 168, 0.18); }
+.technology-route-progress { stroke: #005ca8; }
+
+.technology-side-label {
+  position: sticky;
+  z-index: 8;
+  top: 42vh;
+  width: 38px;
+  height: 128px;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  background: #111111;
+  color: #ffffff;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+.technology-side-label span:last-child { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+.technology-item {
+  position: absolute;
+  z-index: 4;
+  left: var(--x);
+  width: max-content;
+  transform: translateX(-50%);
+}
+.technology-title {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  margin: 0;
+  color: #005ca8;
+  font-size: clamp(30px, 4.6vw, 68px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.technology-word { display: inline-flex; }
+.technology-char { display: inline-block; transform-origin: 50% 80%; }
+.technology-icon { display: block; width: 1.35em; height: 1.35em; }
+.technology-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff);
+  transition: rotate 0.4s;
+}
+.technology-item:hover .technology-art { rotate: 12deg; scale: 1.12; }
+
+.technology-description {
+  width: max-content;
+  max-width: 92vw;
+  margin: 8px auto 0;
+  text-align: center;
+  white-space: nowrap;
+  padding: 11px 18px;
+  border: 1px solid rgba(0, 92, 168, 0.42);
+  border-radius: 30px;
+  color: #005ca8;
+  background: #ffffff;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.technology-orb { position: absolute; z-index: 2; top: 0; left: 0; width: 44px; height: 44px; pointer-events: none; }
+.technology-orb canvas { display: block; }
+
+@media (max-width: 768px) {
+  .technology-section { height: max(300vh, 2100px); }
+  .technology-intro { top: 56px; }
+  .technology-intro h2 { white-space: normal; }
+  .technology-item { left: var(--mx); }
+  .technology-title { flex-direction: column; font-size: clamp(30px, 9vw, 50px); }
+  .technology-description { margin: 10px auto 0; width: min(250px, 72vw); font-size: 11px; white-space: normal; }
+  .technology-route-base,
+  .technology-route-progress { stroke-width: 6; }
+  .technology-side-label { width: 26px; height: 100px; font-size: 7px; }
+}

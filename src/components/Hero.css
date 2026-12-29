@@ -1,0 +1,571 @@
+@import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;700&display=swap");
+
+/* ========== Hero ========== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  min-height: 720px;
+  overflow: hidden;
+  background-color: #020a24;
+  font-family: "Kumbh Sans", system-ui, sans-serif;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    height: auto;
+  }
+}
+
+/* ========== Hero stage (content above the lanes) ========== */
+.hero-stage {
+  position: relative;
+  box-sizing: border-box;
+  flex-grow: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .hero-stage {
+    min-height: 100vh;
+    padding-top: 420px;
+    padding-right: 5%;
+    padding-bottom: 48px;
+    padding-left: 5%;
+  }
+}
+
+/* ========== Background image ========== */
+.hero-bg-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+}
+
+@media (max-width: 1100px) {
+  .hero-bg-section {
+    height: 420px;
+  }
+}
+
+/* ========== Shade behind the text ========== */
+.hero-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(2, 10, 36, 0.92) 0%, rgba(2, 10, 36, 0.7) 28%, rgba(2, 10, 36, 0) 45%);
+}
+
+@media (max-width: 1100px) {
+  .hero-shade {
+    display: none;
+  }
+}
+
+/* ========== Canvas section ========== */
+.hero-canvas-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ========== Canvas ========== */
+.hero-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ========== Copy ========== */
+.hero-copy {
+  position: absolute;
+  top: 38%;
+  left: 4.4%;
+  max-width: 31%;
+}
+
+@media (max-width: 1100px) {
+  .hero-copy {
+    position: relative;
+    top: 0;
+    left: 0;
+    max-width: 640px;
+  }
+}
+
+/* ========== Title section ========== */
+.hero-title-section {
+  margin-bottom: 72px;
+}
+
+@media (max-width: 1100px) {
+  .hero-title-section {
+    margin-bottom: 20px;
+  }
+}
+
+/* ========== Title ========== */
+.hero-title {
+  margin-top:0;
+  margin-right:0;
+  margin-bottom:0;
+  margin-left:0;
+  color: #ffffff;
+  font-size: clamp(28px, 2.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+/* ========== Title line ========== */
+.hero-title-line {
+  display: block;
+}
+
+/* ========== Text section ========== */
+.hero-text-section {
+  display: block;
+}
+
+/* ========== Text ========== */
+.hero-text {
+  margin-top:0;
+  margin-right:0;
+  margin-bottom:0;
+  margin-left:0;
+  color: #d5def0;
+  font-size: clamp(15px, 1.1vw, 21px);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ========== Side ========== */
+.hero-side {
+  position: absolute;
+  right: 2.2%;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  row-gap: 36px;
+}
+
+@media (max-width: 1100px) {
+  .hero-side {
+    position: relative;
+    right: 0;
+    bottom: 0;
+    align-items: flex-start;
+    margin-top: 32px;
+    row-gap: 20px;
+  }
+}
+
+/* ========== Stats ========== */
+.hero-stats {
+  display: flex;
+  column-gap: 12px;
+}
+
+/* ========== Stat box (both same size) ========== */
+.hero-stat {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: clamp(150px, 11vw, 210px);
+  height: 128px;
+  min-width: 0;
+  text-align: center;
+  padding-top:12px;
+  padding-right:12px;
+  padding-bottom:12px;
+  padding-left:12px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: rgba(255, 255, 255, 0.2);
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: rgba(255, 255, 255, 0.2);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: rgba(255, 255, 255, 0.2);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+  border-bottom-left-radius: 14px;
+  background-color: rgba(2, 10, 36, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 1100px) {
+  .hero-stat {
+    width: 150px;
+  }
+}
+
+/* ========== Stat number ========== */
+.hero-stat-number {
+  margin-top:0;
+  margin-right:0;
+  margin-bottom:0;
+  margin-left:0;
+  color: #ffffff;
+  font-size: clamp(24px, 1.7vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ========== Stat label ========== */
+.hero-stat-label {
+  margin-top: 4px;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+  color: #d5def0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ========== Actions ========== */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 12px;
+}
+
+@media (max-width: 400px) {
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+
+/* ========== Action ========== */
+.hero-action {
+  display: flex;
+}
+
+/* ========== Primary button ========== */
+.hero-button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding-top: 14px;
+  padding-right: 26px;
+  padding-bottom: 14px;
+  padding-left: 26px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: #ffffff;
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: #ffffff;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: #ffffff;
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: #ffffff;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  color: #020a24;
+  background-color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration-line: none;
+}
+
+/* ========== Outline button ========== */
+.hero-button-outline {
+  display: inline-block;
+  box-sizing: border-box;
+  padding-top: 14px;
+  padding-right: 26px;
+  padding-bottom: 14px;
+  padding-left: 26px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: #ffffff;
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: #ffffff;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: #ffffff;
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: #ffffff;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  color: #ffffff;
+  background-color: rgba(2, 10, 36, 0.6);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration-line: none;
+}
+
+/* ========== Moving elements section ========== */
+.solutions {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  row-gap: 12px;
+  width: 100%;
+  overflow: hidden;
+  background-color: #020a24;
+}
+
+/* ========== Row ========== */
+.solutions-row {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000000 20%, #000000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000000 20%, #000000 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-row {
+    overflow-x: auto;
+  }
+}
+
+/* ========== Track ========== */
+.solutions-track {
+  display: flex;
+  width: max-content;
+  transform: translateX(-50%);
+  animation-name: solutions-move;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: 2.5s;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-track {
+    animation-name: none;
+    transform: translateX(0);
+  }
+}
+
+/* ========== Track: visible state ========== */
+.solutions-visible .solutions-track {
+  animation-play-state: running;
+}
+
+/* ========== Track: pause on hover ========== */
+.solutions-row:hover .solutions-track {
+  animation-play-state: paused;
+}
+
+/* ========== Services speed ========== */
+.solutions-track-services {
+  animation-duration: 70s;
+}
+
+/* ========== Technologies speed ========== */
+.solutions-track-technologies {
+  animation-direction: reverse;
+  animation-duration: 55s;
+}
+
+/* ========== Movement: upper lane left to right, lower lane reversed ========== */
+@keyframes solutions-move {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ========== Group ========== */
+.solutions-group {
+  display: flex;
+}
+
+/* ========== Pill ========== */
+.solutions-pill {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: 16px;
+  margin-right: 12px;
+  padding-top: 8px;
+  padding-right: 24px;
+  padding-bottom: 8px;
+  padding-left: 8px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: rgba(255, 255, 255, 0.12);
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: rgba(255, 255, 255, 0.12);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: rgba(255, 255, 255, 0.12);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  border-bottom-left-radius: 18px;
+  background-color: #0a1430;
+  opacity: 0;
+  transform: translateY(28px);
+  transition-property: border-color;
+  transition-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-pill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Pill: enter one by one ========== */
+.solutions-visible .solutions-pill {
+  animation-name: solutions-enter;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solutions-visible .solutions-pill {
+    animation-name: none;
+  }
+}
+
+/* ========== Entrance movement ========== */
+@keyframes solutions-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Icon box ========== */
+.solutions-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: rgba(59, 130, 246, 0.18);
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: rgba(59, 130, 246, 0.18);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: rgba(59, 130, 246, 0.18);
+  border-left-width: 1px;
+  border-left-style: solid;
+  border-left-color: rgba(59, 130, 246, 0.18);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  background-color: #0f1d3d;
+  box-shadow: inset 0 0 14px rgba(59, 130, 246, 0.12);
+}
+
+/* ========== Hexagon ========== */
+.solutions-hexagon {
+  width: 16px;
+  height: 18px;
+  background-color: #3b82f6;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* ========== Label ========== */
+.solutions-label {
+  color: #ffffff;
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ========== Long blur: both edges ========== */
+.solutions-blur {
+  position: absolute;
+  top: 0;
+  width: 22%;
+  height: 100%;
+  pointer-events: none;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* ========== Long blur: left ========== */
+.solutions-blur-left {
+  left: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000000, transparent);
+  mask-image: linear-gradient(90deg, #000000, transparent);
+}
+
+/* ========== Long blur: right ========== */
+.solutions-blur-right {
+  right: 0;
+  -webkit-mask-image: linear-gradient(270deg, #000000, transparent);
+  mask-image: linear-gradient(270deg, #000000, transparent);
+}
+
+/* ========== Page load: one by one ========== */
+.hero-enter {
+  animation-name: hero-enter;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation-name: none;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
