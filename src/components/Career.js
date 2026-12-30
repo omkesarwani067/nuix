@@ -79,6 +79,29 @@ function Hand() {
   );
 }
 
+function CtaBanner() {
+  return (
+    <section className="career-cta">
+      <div className="career-cta-main">
+        <span className="career-cta-label">
+          <span aria-hidden="true">✦</span> LET'S CREATE SOMETHING
+        </span>
+        <h2>
+          Have a challenge?
+          <span>Let’s make it happen.</span>
+        </h2>
+      </div>
+
+      <div className="career-cta-side">
+        <p>Tell us what you’re working on. We’d love to hear about it.</p>
+        <a className="career-cta-button" href="/contact">
+          Start a conversation <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export default function Career() {
   const [active, setActive] = useState(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -100,70 +123,74 @@ export default function Career() {
   };
 
   return (
-    <section className="career-section">
-      <div className="career-header">
-        <div className="career-heading">
-          <span className="career-label">CAREER</span>
-          <h2>
-            Join the Nuix
-            <br />
-          Technologies Family
-          </h2>
-        </div>
-        <div className="career-description">
-          <p>
-            Join us if you're driven by curiosity and fueled by innovation.
-            At Nuix Technologies, we're on a mission to revolutionize the
-            digital landscape. We believe in people who bring fresh ideas,
-            energy and a passion for creating something meaningful.
-          </p>
-        </div>
-      </div>
-
-      <div className="career-content">
-        <Hand />
-
-        <div
-          className="career-points-area"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => setActive(null)}
-        >
-          <div className="career-points-heading">
-            <span>0{(active ?? 0) + 1} / 0{POINTS.length}</span>
-            <h3>Who We're Looking <span>For.</span></h3>
+    <>
+      <section className="career-section">
+        <div className="career-header">
+          <div className="career-heading">
+            <span className="career-label">CAREER</span>
+            <h2>
+              Join the Nuix
+              <br />
+              Technologies Family
+            </h2>
           </div>
-
-          <div className="career-points-list">
-            {POINTS.map(([title, text], i) => (
-              <div
-                key={title}
-                className={`career-point ${active === i ? "active" : ""}`}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onBlur={() => setActive(null)}
-                tabIndex="0"
-              >
-                <div className="career-point-number">0{i + 1}</div>
-                <div className="career-point-content">
-                  <h4>{title}</h4>
-                  <p>{text}</p>
-                </div>
-                <span className="career-point-arrow">↗</span>
-              </div>
-            ))}
+          <div className="career-description">
+            <p>
+              Join us if you're driven by curiosity and fueled by innovation.
+              At Nuix Technologies, we're on a mission to revolutionize the
+              digital landscape. We believe in people who bring fresh ideas,
+              energy and a passion for creating something meaningful.
+            </p>
           </div>
+        </div>
 
-          {active !== null && (
-            <div className="career-image-preview" style={{ left: position.x, top: position.y }}>
-              <img src={`https://images.unsplash.com/${POINTS[active][2]}?w=500`} alt="Nuix career culture" />
-              <div className="career-preview-label">
-                <span>NUiX TECHNOLOGIES</span>
-                <span>0{active + 1}</span>
-              </div>
+        <div className="career-content">
+          <Hand />
+
+          <div
+            className="career-points-area"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => setActive(null)}
+          >
+            <div className="career-points-heading">
+              <span>0{(active ?? 0) + 1} / 0{POINTS.length}</span>
+              <h3>Who We're Looking <span>For.</span></h3>
             </div>
-          )}
+
+            <div className="career-points-list">
+              {POINTS.map(([title, text], i) => (
+                <div
+                  key={title}
+                  className={`career-point ${active === i ? "active" : ""}`}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onBlur={() => setActive(null)}
+                  tabIndex="0"
+                >
+                  <div className="career-point-number">0{i + 1}</div>
+                  <div className="career-point-content">
+                    <h4>{title}</h4>
+                    <p>{text}</p>
+                  </div>
+                  <span className="career-point-arrow">↗</span>
+                </div>
+              ))}
+            </div>
+
+            {active !== null && (
+              <div className="career-image-preview" style={{ left: position.x, top: position.y }}>
+                <img src={`https://images.unsplash.com/${POINTS[active][2]}?w=500`} alt="Nuix career culture" />
+                <div className="career-preview-label">
+                  <span>NUiX TECHNOLOGIES</span>
+                  <span>0{active + 1}</span>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <CtaBanner />
+    </>
   );
 }

@@ -10,6 +10,7 @@ import Services from './components/Services';
 import Career from './components/Career';
 import CareerCTA from './components/CareerCTA';
 import ScrollTop from './components/ScrollTop';
+import NuixSectors from './components/NuixSectors';
 
 
 
@@ -22,6 +23,7 @@ function App() {
       <WhyUs/>
       <Services/>
       <Technologies/>
+      <NuixSectors/>
             <CareerCTA/>
       <Career/>
 

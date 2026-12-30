@@ -73,7 +73,7 @@ export default function CareerCTA() {
           </div>
 
           <h2 className="career-cta-heading">
-            <span className="line"><span style={delay(100)}>Elevating Brands.</span></span>
+            <span className="line"><span style={delay(100)}>Elevating Softwares</span></span>
             <span className="line">
               <span style={delay(250)}>to thrive</span>
               <span className="career-cta-pill wipe" style={delay(700)}>
